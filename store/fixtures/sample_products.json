@@ -1,0 +1,25 @@
+
+[
+  {
+    "model": "store.product",
+    "pk": 1,
+    "fields": {
+      "title": "Ocean Blue Resin Coaster",
+      "slug": "ocean-blue-resin-coaster",
+      "description": "Handmade resin coaster with ocean-inspired pigments.",
+      "price": "12.50",
+      "image": "products/coaster1.jpg"
+    }
+  },
+  {
+    "model": "store.product",
+    "pk": 2,
+    "fields": {
+      "title": "Green Leaf Pendant",
+      "slug": "green-leaf-pendant",
+      "description": "Delicate pendant embedded in clear resin with a green leaf motif.",
+      "price": "25.00",
+      "image": "products/pendant1.jpg"
+    }
+  }
+]

@@ -1,0 +1,17 @@
+
+{% extends 'store/base.html' %}
+{% block title %}Checkout{% endblock %}
+{% block content %}
+<h2 class="text-xl font-bold mb-4">Checkout</h2>
+<form method="post">
+  {% csrf_token %}
+  <div class="grid md:grid-cols-2 gap-4">
+    <input name="name" placeholder="Full name" required class="border p-2 rounded">
+    <input name="email" placeholder="Email" type="email" required class="border p-2 rounded">
+    <textarea name="address" placeholder="Address" required class="border p-2 rounded md:col-span-2"></textarea>
+  </div>
+  <div class="mt-4">
+    <button type="submit" class="px-4 py-2 bg-[var(--brand-green)] text-white rounded">Submit Order</button>
+  </div>
+</form>
+{% endblock %}

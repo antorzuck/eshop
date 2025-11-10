@@ -1,0 +1,44 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Elysiancasts · {% block title %}{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* brand */
+    :root { --brand-green: #16a34a; --brand-black: #111827; }
+  </style>
+</head>
+<body class="bg-white text-gray-900 antialiased">
+  <header class="border-b">
+    <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="{% url 'store:index' %}" class="flex items-center gap-3">
+        <img src="/static/Logo-1.png" alt="Elysiancasts" class="h-12 w-12 rounded-full object-cover">
+        <div>
+          <h1 class="text-xl font-bold">Elysiancasts</h1>
+          <p class="text-sm text-gray-500">Resin Reverie</p>
+        </div>
+      </a>
+      <nav class="flex items-center gap-4">
+        <a href="{% url 'store:cart' %}" class="px-3 py-2 rounded hover:bg-gray-100">
+          <i class="fa fa-shopping-cart"></i> Cart
+        </a>
+        <a href="#" class="px-3 py-2 rounded text-white bg-[var(--brand-green)] hover:opacity-90">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container mx-auto px-4 py-8">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="border-t">
+    <div class="container mx-auto px-4 py-6 text-center text-sm text-gray-600">
+      © Elysiancasts — made with ❤️
+    </div>
+  </footer>
+</body>
+</html>

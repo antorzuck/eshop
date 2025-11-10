@@ -1,0 +1,1 @@
+Static files go here. Logo placed as Logo-1.png. Put product images under static/products/

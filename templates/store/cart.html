@@ -1,0 +1,36 @@
+
+{% extends 'store/base.html' %}
+{% block title %}Cart{% endblock %}
+{% block content %}
+<h2 class="text-xl font-bold mb-4">Your Cart</h2>
+{% if items %}
+<div class="space-y-4">
+  {% for it in items %}
+  <div class="flex items-center gap-4 border rounded p-3">
+    {% if it.image %}
+    <img src="{{it.image.url}}" class="w-20 h-20 object-cover rounded" alt="{{ it.title }}">
+    {% else %}
+    <div class="w-20 h-20 bg-gray-100 rounded flex items-center justify-center text-gray-400">No</div>
+    {% endif %}
+    <div class="flex-1">
+      <div class="font-semibold">{{ it.title }}</div>
+      <div class="text-sm">Price: ${{ it.price }} × {{ it.quantity }}</div>
+      <div class="text-sm font-bold">Subtotal: ${{ it.subtotal|floatformat:2 }}</div>
+    </div>
+    <div class="flex flex-col gap-2">
+      <form method="post" action="{% url 'store:remove_from_cart' it.slug %}">
+        {% csrf_token %}
+        <button class="px-3 py-1 border rounded">Remove</button>
+      </form>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+<div class="mt-6 flex items-center justify-between">
+  <div class="text-lg font-bold">Total: ${{ total|floatformat:2 }}</div>
+  <a href="{% url 'store:checkout' %}" class="px-4 py-2 bg-[var(--brand-green)] text-white rounded">Checkout</a>
+</div>
+{% else %}
+<p class="text-gray-500">Your cart is empty.</p>
+{% endif %}
+{% endblock %}
